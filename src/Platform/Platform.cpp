@@ -748,7 +748,7 @@ void Platform::Init()
 # endif
 	{
 # if RP2040
-		sharedI2C = new SharedI2CMaster(I2CInstanceNumber);
+		sharedI2C = new SharedI2CMaster(I2CInstanceNumber, I2CSDAPin, I2CSDAPinPeriphMode, I2CSCLPin, I2CSCLPinPeriphMode);
 # else
 		sharedI2C = new SharedI2CMaster(I2CSercomNumber, I2CSDAPin, I2CSDAPinPeriphMode, I2CSCLPin, I2CSCLPinPeriphMode);
 # endif

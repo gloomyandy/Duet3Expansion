@@ -14,11 +14,13 @@ constexpr uint32_t DefaultSharedI2CClockFrequency = 400000;
 constexpr uint32_t I2CTimeoutTicks = 100;
 constexpr uint32_t ShutdownTimeoutMillis = 50;
 
-SharedI2CMaster::SharedI2CMaster(uint8_t spiInstanceNum) noexcept
+SharedI2CMaster::SharedI2CMaster(uint8_t spiInstanceNum, Pin I2CSDAPin, GpioPinFunction I2CSDAPinPeriphMode, Pin I2CSCLPin, GpioPinFunction I2CSCLPinPeriphMode) noexcept
 	: hardware((spiInstanceNum == 0) ? i2c0 : i2c1), taskWaiting(nullptr), busErrors(0), naks(0), contentions(0), otherErrors(0), state(I2cState::idle)
 {
 	mutex.Create("I2C");
 	currentClockRate = DefaultSharedI2CClockFrequency;
+		SetPinFunction(I2CSDAPin, I2CSDAPinPeriphMode);
+		SetPinFunction(I2CSCLPin, I2CSCLPinPeriphMode);
 	Enable();
 }
 

@@ -21,7 +21,7 @@ class SharedI2CMaster
 {
 public:
 #if RP2040
-	SharedI2CMaster(uint8_t spiInstanceNum) noexcept;
+	SharedI2CMaster(uint8_t spiInstanceNum, Pin I2CSDAPin, GpioPinFunction I2CSDAPinPeriphMode, Pin I2CSCLPin, GpioPinFunction I2CSCLPinPeriphMode) noexcept;
 #else
 	SharedI2CMaster(uint8_t sercomNum, Pin p_sdaPin, GpioPinFunction p_sdaPinFunction, Pin p_sclPin, GpioPinFunction p_sclPinFunction) noexcept;
 #endif
