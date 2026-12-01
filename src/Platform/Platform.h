@@ -207,6 +207,17 @@ namespace Platform
 	GCodeResult DoDiagnosticTest(const CanMessageDiagnosticTest& msg, const StringRef& reply) noexcept;
 
 	void EmergencyStop() noexcept;
+
+#if !RPXXXX
+	[[noreturn]]inline void ResetProcessor() noexcept
+	{
+		SCB->AIRCR = (0x5FA << 16) | (1u << 2);						// reset the processor
+		for (;;) { }
+	}
+
+	const char *_ecv_array _ecv_null GetBootloaderVersionText() noexcept;
+#endif
+
 #if HAS_VOLTAGE_MONITOR
 	MinCurMax GetPowerVoltages(bool resetMinMax) noexcept;
 	float GetCurrentVinVoltage() noexcept;
